@@ -34,14 +34,16 @@ flowchart LR
 | MongoDB | Docker（mongo:8.0） | MongoDB Atlas |
 | Redis / Toxiproxy / otel-lgtm / Caddy | Docker Compose | Docker Compose |
 
-ローカルモードはアカウント登録なしで全デモが動く。クラウドモードは `.env` の接続先を差し替えるだけで切り替わる。
+- ローカル･モードではアカウント登録なしで全デモが動作
+- クラウド･モードでは `.env` の接続先を変更するだけで切り替わる
 
 ## セットアップ
 
 ### GitHub Codespaces（推奨）
 
-1. 上のバッジから Codespace を作成する（4 コア以上）。依存関係は自動でインストールされる。
-2. ターミナルで次を実行する。
+1. 上のバッジ（Open in GitHub Codespaces）から Codespace を作成する（4 コア以上）
+   - 依存関係は自動でインストールされる。
+3. ターミナルで以下コマンドを実行
 
 ```bash
 make bootstrap   # Docker 起動 → Supabase 起動 → .env 生成 → スキーマ作成 → シード投入（数分）
@@ -51,16 +53,17 @@ make doctor      # すべて ✔ になれば準備完了
 
 ### ローカル（VS Code Dev Container）
 
-Docker Desktop と VS Code の Dev Containers 拡張を入れ、「Reopen in Container」で開く。以降は Codespaces と同じ。
+- Docker Desktop と VS Code の Dev Containers 拡張を入れ、「Reopen in Container」で開く
+- 以降は Codespaces と同じ
 
 Dev Container を使わない場合は、Python 3.12 / [uv](https://docs.astral.sh/uv/) / Node.js 22 / Docker を用意し、`make setup` から始める。
 
 ### クラウドモード（Supabase + MongoDB Atlas）
 
-1. Supabase でプロジェクトを作成し、Project Settings から接続文字列、API キーを取得する。
-2. MongoDB Atlas でクラスターを作成し、Network Access に接続元 IP を許可する。
-3. `.env` の `DATABASE_URL` / `MONGODB_URI` / `SUPABASE_*` を書き換え、`APP_MODE=cloud` にする（書式は `.env.example` のコメント参照）。
-4. 実行する。
+1. Supabase でプロジェクトを作成し、Project Settings から接続文字列、API キーを取得
+2. MongoDB Atlas でクラスターを作成し、Network Access に接続元 IP を許可
+3. `.env` の `DATABASE_URL` / `MONGODB_URI` / `SUPABASE_*` を書き換え、`APP_MODE=cloud` にする（書式は `.env.example` のコメント参照）
+4. 実行
 
 ```bash
 make infra-up http-env db-init seed

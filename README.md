@@ -77,9 +77,6 @@ Supabase の Transaction pooler（ポート 6543）を使う場合は `DB_STATEM
 ## デモ一覧
 
 各デモの前に `make reset` を実行すると、状態が初期化される（大量のシードデータは残る）。
-REST Client のファイルは上から順に `Send Request` すれば台本どおりに進む。
-
-各台本のリクエストごとの解説は [docs/http/](docs/http/README.md) にある。
 MongoDB のデータの確認は [docs/mongodb-data.md](docs/mongodb-data.md)、`clients/mongodb/explore.mongodb.js` 
 
 | 節 | 内容 | 実行するもの |

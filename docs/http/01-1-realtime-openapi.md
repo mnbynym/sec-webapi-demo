@@ -1,10 +1,11 @@
 # 01-realtime-openapi.http の解説
 
-テキスト 1-1「REST / SSE / WebSocket の使い分け」と 1-3「OpenAPI」に対応する。同じ「生成 AI 風の回答文」を REST と SSE で受け取り、応答の返り方の違いを見せる。最後に FastAPI が生成する OpenAPI 定義を確認する。
-
-このファイルのエンドポイントは DB を使わないので、`make reset` は不要。
-
-REST Client は SSE でもレスポンスの完了を待ってから表示するため、トークンが逐次届く様子は見せられない。逐次表示と WebSocket は、ブラウザで `http://localhost:8000/demo/` を開いて見せる（後述）。
+- テキスト 1-1「REST / SSE / WebSocket の使い分け」と 1-3「OpenAPI」に対応
+- 同じ「生成 AI 風の回答文」を REST と SSE で受け取り、応答の返り方の違いを確認
+- 最後に FastAPI が生成する OpenAPI 定義を確認
+- ファイルのエンドポイントは DB を使わないので、`make reset` は不要
+- REST Client は SSE でもレスポンスの完了を待ってから表示するため、トークンが逐次届く様子は確認できない
+  - 逐次表示と WebSocket は、ブラウザで `http://localhost:8000/demo/` を開いて確認
 
 ## 1. REST：生成完了後に一括で返す
 

@@ -4,7 +4,7 @@
 
 | デモファイル | 解説 | テキストの節 |
 |---|---|---|
-| `01-realtime-openapi.http` | [01-realtime-openapi.md](01-realtime-openapi.md) | 1-1 REST / SSE / WebSocket、1-3 OpenAPI |
+| `01-realtime-openapi.http` | [01-realtime-openapi.md](01-1-realtime-openapi.md) | 1-1 REST / SSE / WebSocket、1-3 OpenAPI |
 | `01-2-graphql.http` | [01-2-graphql.md](01-2-graphql.md) | 1-1 GraphQL |
 | `02-1-resources-status.http` | [02-1-resources-status.md](02-1-resources-status.md) | 2-1 リソース指向設計とステータスコード |
 | `02-2-versioning.http` | [02-2-versioning.md](02-2-versioning.md) | 2-2 バージョニングと段階的非推奨 |
